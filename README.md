@@ -34,7 +34,7 @@ Pages Function 和 standalone Worker 共用 `worker/src/index.ts`。Pages 專案
 4. Cloudflare Pages 專案連接 GitHub，建置命令設為 `npm run build`、輸出目錄 `dist/client`，並加入 Rate Limiting binding `CONTACT_LIMITER`（每分鐘每 IP 5 次）。Pages Function 的 secret 與 binding 必須在 Pages 專案中設定。
 5. Pages Function 與首頁同源，預設使用 `/api/contact`，不需建立 API 子網域。正式網站主機為 `www.neochoice.tw`；首頁不使用獨立 Worker 網域。
 
-Worker 對表單必填欄位、Email、需求選項、同意欄位及字數做伺服器端驗證；檢查 Origin、限制 JSON 大小、honeypot，並用 Cloudflare Workers Rate Limiting 每個 IP 每分鐘最多 5 次。瀏覽器端不可見郵件 API Key。郵件寄送以使用者提交的 Email 作為 Reply-To，不將使用者內容作為寄件標頭。
+Worker 對姓名、Email、國家／地區及隱私權同意做伺服器端驗證；詢問內容為選填，限制最多 5,000 字。Worker 也會檢查 Origin、限制 JSON 大小、honeypot，並用 Cloudflare Workers Rate Limiting 每個 IP 每分鐘最多 5 次。瀏覽器端不可見郵件 API Key。郵件寄送以使用者提交的 Email 作為 Reply-To，不將使用者內容作為寄件標頭。
 
 若要本機測試獨立 Worker：
 
