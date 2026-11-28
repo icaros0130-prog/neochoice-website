@@ -11,13 +11,11 @@ interface ContactPayload {
   company?: string;
   email: string;
   region: string;
-  needs: string[];
-  details: string;
+  details?: string;
   consent: boolean;
   website?: string;
 }
 
-const allowedNeeds = new Set(['日本商品引進台灣', '台灣商品進軍日本', 'Makuake／ZecZec 募資', '品牌商業合作', '其他']);
 const jsonHeaders = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
 
 function reply(status: number, message: string, origin?: string): Response {
@@ -57,17 +55,17 @@ export default {
     }
     if (typeof data.website === 'string' && data.website.trim()) return reply(200, '已收到。', allowedOrigin);
     const emailValid = isText(data.email, 254) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim());
-    const needsValid = Array.isArray(data.needs) && data.needs.length > 0 && data.needs.length <= allowedNeeds.size && data.needs.every((need) => allowedNeeds.has(need));
-    if (!isText(data.name, 100) || !emailValid || !isText(data.region, 100) || !needsValid || !isText(data.details, 5000, 10) || data.consent !== true || (data.company !== undefined && !isText(data.company, 150))) {
+    const detailsValid = data.details === undefined || isText(data.details, 5000, 0);
+    if (!isText(data.name, 100) || !emailValid || !isText(data.region, 100) || !detailsValid || data.consent !== true || (data.company !== undefined && !isText(data.company, 150))) {
       return reply(400, '請確認必填欄位與內容格式。', allowedOrigin);
     }
     if (!env.RESEND_API_KEY) return reply(503, '表單郵件服務尚未完成設定，請直接寄信聯絡我們。', allowedOrigin);
 
     const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
-    const details = escapeHtml(data.details.trim()).replace(/\n/g, '<br>');
+    const details = escapeHtml((data.details || '').trim()).replace(/\n/g, '<br>');
     const safe = {
       name: escapeHtml(data.name.trim()), company: escapeHtml((data.company || '未提供').trim()),
-      email: escapeHtml(data.email.trim()), region: escapeHtml(data.region.trim()), needs: data.needs.map(escapeHtml).join('、'), details,
+      email: escapeHtml(data.email.trim()), region: escapeHtml(data.region.trim()), details: details || '未填寫',
     };
     const sent = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -77,8 +75,8 @@ export default {
         to: [env.NOTIFICATION_TO],
         reply_to: data.email.trim(),
         subject: `NeoChoice 合作諮詢｜${data.name.trim().slice(0, 70)}`,
-        html: `<h2>收到新的合作諮詢</h2><p><strong>姓名：</strong>${safe.name}</p><p><strong>公司：</strong>${safe.company}</p><p><strong>Email：</strong>${safe.email}</p><p><strong>國家／地區：</strong>${safe.region}</p><p><strong>合作需求：</strong>${safe.needs}</p><p><strong>合作內容：</strong><br>${details}</p>`,
-        text: `姓名：${data.name.trim()}\n公司：${(data.company || '未提供').trim()}\nEmail：${data.email.trim()}\n國家／地區：${data.region.trim()}\n合作需求：${data.needs.join('、')}\n合作內容：\n${data.details.trim()}`,
+        html: `<h2>收到新的合作諮詢</h2><p><strong>姓名：</strong>${safe.name}</p><p><strong>公司：</strong>${safe.company}</p><p><strong>Email：</strong>${safe.email}</p><p><strong>國家／地區：</strong>${safe.region}</p><p><strong>詢問內容：</strong><br>${safe.details}</p>`,
+        text: `姓名：${data.name.trim()}\n公司：${(data.company || '未提供').trim()}\nEmail：${data.email.trim()}\n國家／地區：${data.region.trim()}\n詢問內容：\n${(data.details || '未填寫').trim()}`,
       }),
     });
     if (!sent.ok) {
@@ -88,3 +86,4 @@ export default {
     return reply(200, '已收到您的合作諮詢。', allowedOrigin);
   },
 } satisfies ExportedHandler<Env>;
+
