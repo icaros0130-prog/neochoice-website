@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const title = '日本群眾募資企劃｜NeoChoice';
-const description = '從代理條件確認、日文頁面與內容準備，到日本媒體宣傳、KOL 開箱及募資後續規劃，了解 NeoChoice 的日本群眾募資企劃流程。';
+const description = '協助台灣品牌評估日本募資、準備日文頁面、規劃在地宣傳，並安排募資後的出貨與通路銜接。';
 const projects = [
   { name: 'PasswordPocket 密碼記憶神器', platform: 'Makuake', amount: '¥10,725,030', supporters: '1,799', image: '/cases/passwordpocket-makuake.webp' },
   { name: 'PasswordPocket 密碼記憶神器', platform: 'CAMPFIRE', amount: '¥3,354,570', supporters: '534', image: '/cases/passwordpocket-campfire.webp' },
@@ -13,61 +13,69 @@ const projects = [
   { name: 'ROLLS AUTO 瞬間捲收雨傘', platform: 'Makuake', amount: '¥9,830,870', supporters: '1,443', image: '/cases/rolls-auto-umbrella.webp' },
   { name: '都市生存卡 2.0 KableCARD', platform: 'Makuake', amount: '¥8,146,150', supporters: '1,404', image: '/cases/kablecard-2.webp' },
 ];
+const challenges = [
+  ['沒有在地團隊', '缺少即時客服與日本市場營運支援'],
+  ['行銷資源有限', '不確定如何讓日本消費者認識商品'],
+  ['平台規則繁複', '平台申請、內容規格與營運流程需要準備'],
+  ['文化與溝通差異', '翻譯與內容在地化會影響商品理解'],
+  ['市場需求未明', '需要先整理商品特色與目標客群'],
+  ['物流與庫存安排', '出貨方式、運費與售後處理需事先規劃'],
+];
+const platforms = [
+  { name: 'Makuake', note: '日本大型新品募資平台，適合推出具特色的創新商品。' },
+  { name: 'CAMPFIRE', note: '涵蓋多元生活與創作主題，社群互動形式豐富。' },
+  { name: 'GREEN FUNDING', note: '適合科技與生活商品，可評估線上宣傳及實體展示機會。' },
+];
+const steps = ['產品評估與合作方式確認', '日文頁面製作與平台申請審核', '募資上線與行銷推廣', '募資結束與成果結算', '出貨完成與客服對應'];
+const faqs = [
+  ['產品需要符合什麼條件才能參加日本募資？', '通常會先評估商品是否適合日本市場、是否具備差異化，以及平台審核條件。食品、電器等品項，也要確認是否需要日本檢驗或認證。'],
+  ['我需要自行處理日本物流嗎？', '募資出貨可依商品與合作方式安排通關及日本當地物流。若規劃後續電商銷售，倉儲、配送與售後服務會再依方案討論。'],
+  ['募資款項如何結算？', '款項安排依合作模式而異。經銷合作依雙方約定付款；代操合作則依平台撥款、物流及服務費用等項目結算，細節會列入合作約定。'],
+  ['日本募資企劃通常需要多久？', '頁面與平台上線準備約需 1 至 1.5 個月，募資期間通常約 1 至 2 個月；實際時程依商品資料準備與平台審核進度調整。'],
+  ['募資結束後才能開始電商銷售嗎？', '募資與電商可依需求分開規劃。若募資後接續電商銷售，需依平台規則及合作約定安排商品價格與上架時程。'],
+];
 ---
 <BaseLayout title={title} description={description} canonical="https://www.neochoice.tw/japan-crowdfunding/">
   <header class="header">
     <div class="container nav-wrap">
       <a class="brand" href="/" aria-label="NeoChoice，巧藝思有限公司首頁"><img class="brand-symbol" src="/neochoice-logo.webp" alt="" width="48" height="48" /><span class="brand-identity"><span class="brand-wordmark">NeoChoice</span><span class="brand-company">巧藝思有限公司</span></span></a>
       <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="primary-nav">☰</button>
-      <nav class="nav-links" id="primary-nav" aria-label="主要導覽">
-        <a href="/#about">關於我們</a><a href="/#services">服務項目</a><a href="#workflow">企劃流程</a><a class="btn btn-primary" href="/#contact">洽詢合作 <span class="arrow">→</span></a>
-      </nav>
+      <nav class="nav-links" id="primary-nav" aria-label="主要導覽"><a href="/#about">關於我們</a><a href="/#services">服務項目</a><a href="#flow">合作流程</a><a class="btn btn-primary" href="/#contact">洽詢合作 <span class="arrow">→</span></a></nav>
     </div>
   </header>
-  <main>
-    <section class="funding-hero">
-      <div class="container funding-hero-inner">
-        <div class="funding-hero-copy">
-          <span class="section-label">JAPAN CROWDFUNDING</span>
-          <h1>日本群眾募資企劃</h1>
-          <p>從代理條件確認、平台對接與日文內容準備，到日本在地宣傳及募資後續安排，依專案需求規劃進入日本市場的執行流程。</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="/#contact">洽詢募資企劃 <span class="arrow">→</span></a><a class="btn btn-outline" href="/#services">返回服務項目</a></div>
-        </div>
-        <div class="funding-hero-visual" aria-hidden="true">
-          <div class="funding-orbit funding-orbit-one"></div><div class="funding-orbit funding-orbit-two"></div>
-          <div class="funding-visual-card"><span>商品企劃</span><span class="funding-visual-line"></span><span>日本募資</span><span class="funding-visual-line"></span><span>市場推廣</span></div>
-          <span class="funding-visual-dot dot-one"></span><span class="funding-visual-dot dot-two"></span><span class="funding-visual-dot dot-three"></span>
-        </div>
+  <main class="japan-page">
+    <section class="jp-hero">
+      <div class="container jp-hero-grid">
+        <div class="jp-hero-copy"><span class="jp-eyebrow">JAPAN CROWDFUNDING</span><h1>跨越國界，<br />將台灣創意推向日本舞台</h1><p>從日本募資企劃到在地宣傳，協助台灣品牌整理商品特色、準備日文內容，讓產品與日本消費者見面。</p><div class="jp-hero-actions"><a class="btn jp-button" href="/#contact">洽詢日本募資 <span class="arrow">→</span></a><a class="jp-text-link" href="#cases">瀏覽募資案例 ↓</a></div><div class="jp-stats"><div><strong>20<span>+</span></strong><small>台灣商品募資代理</small></div><div><strong>¥6,000<span>萬+</span></strong><small>累計募資金額</small></div><div><strong>3</strong><small>日本募資平台選擇</small></div></div></div>
+        <div class="jp-hero-art"><img class="jp-hero-main-image" src="/cases/passwordpocket-makuake.webp" alt="PasswordPocket 日本募資專案頁面截圖" width="495" height="194" fetchpriority="high" /><img class="jp-hero-small-image" src="/cases/rolls-auto-umbrella.webp" alt="日本募資商品案例截圖" width="495" height="194" loading="lazy" /><span class="jp-hero-sticker">從募資<br />走向市場</span><span class="jp-hero-platform">Makuake ・ CAMPFIRE ・ GREEN FUNDING</span></div>
       </div>
     </section>
 
-    <section class="section funding-workflow" id="workflow">
-      <div class="container">
-        <div class="funding-section-heading"><span class="section-label">PROJECT FLOW</span><h2 class="section-title">由準備到上線，逐步推進</h2><p class="section-copy">每個專案的工作範圍與時程，仍以實際商品條件及雙方合約為準。</p></div>
-        <div class="funding-steps">
-          <article class="funding-step"><span class="funding-step-number">01</span><h3>確認代理條件</h3><ul><li>確認廠商批發報價條件</li><li>提供樣品確認</li><li>雙方合意後簽署代理合約</li></ul></article>
-          <article class="funding-step"><span class="funding-step-number">02</span><h3>平台對接・廣告預熱</h3><ul><li>製作日文頁面並優化內容</li><li>翻譯文案與影片內容</li><li>蒐集潛在客戶名單</li><li>安排 KOL 開箱推廣</li></ul></article>
-          <article class="funding-step"><span class="funding-step-number">03</span><h3>上線宣傳推廣</h3><ul><li>回覆專案諮詢</li><li>管理廣告投放與流量引導</li><li>定期發布專案進度</li><li>規劃日本當地新聞稿</li></ul></article>
-          <article class="funding-step"><span class="funding-step-number">04</span><h3>募資成功後續</h3><ul><li>安排廠商付款與出貨</li><li>處理退換貨事宜</li><li>評估日本 Amazon 上架</li><li>提出線下通路規劃</li></ul></article>
-        </div>
-      </div>
+    <section class="jp-challenges section">
+      <div class="container"><div class="jp-heading"><span class="jp-eyebrow">MARKET CHALLENGES</span><h2>進入日本市場，常遇到這些關卡</h2><p>語言、平台和在地營運環節都需要事先準備。</p></div><div class="jp-challenge-grid">{challenges.map(([title, copy], index) => <article class="jp-challenge"><span>0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></div>
     </section>
 
-    <section class="funding-localization">
-      <div class="container funding-localization-grid">
-        <div><span class="section-label">LOCAL CONTENT</span><h2 class="section-title">讓日本消費者理解商品價值</h2><p>依商品特色調整日文頁面、文案與影片內容，並依專案需求規劃日本當地新聞稿及 KOL 開箱推廣。</p></div>
-        <div class="localization-list"><div><span>01</span><strong>日文頁面與內容在地化</strong><p>整理商品資訊，調整文案與影片內容，配合募資平台頁面溝通。</p></div><div><span>02</span><strong>新聞稿與 KOL 開箱</strong><p>安排日本當地新聞稿、KOL 開箱及廣告預熱等宣傳工作。</p></div></div>
-      </div>
+    <section class="jp-platform-section section">
+      <div class="container"><div class="jp-heading"><span class="jp-eyebrow">PLATFORM OPTIONS</span><h2>依商品特色，評估募資平台</h2><p>依產品定位、受眾與專案條件，討論合適的平台方向。</p></div><div class="jp-platform-grid">{platforms.map((platform, index) => <article class="jp-platform-card"><div class="jp-platform-top"><span class="jp-platform-index">0{index + 1}</span><span class="jp-platform-arrow" aria-hidden="true">↗</span></div><h3>{platform.name}</h3><p>{platform.note}</p></article>)}</div></div>
     </section>
 
-    <section class="section funding-cases">
-      <div class="container">
-        <div class="funding-section-heading"><span class="section-label">PROJECT EXAMPLES</span><h2 class="section-title">我們的募資案例</h2></div>
-        <div class="project-grid">{projects.map((project) => <article class="project-card"><img src={project.image} alt={`${project.name} 募資案例截圖`} width="495" height="194" loading="lazy" /><div class="project-card-body"><span>{project.platform}</span><h3>{project.name}</h3><div class="project-result"><strong>{project.amount}</strong><small>募資金額</small></div><p>支持人數 <b>{project.supporters}</b></p></div></article>)}</div>
-      </div>
+    <section class="jp-results">
+      <div class="container jp-results-grid"><div><span class="jp-eyebrow">BEYOND FUNDING</span><h2>募資上線後，<br />延伸品牌影響力</h2><p>依專案需求安排日本媒體與 KOL 推廣，並討論募資結束後的銷售及通路方向。</p></div><div class="jp-results-list"><article><span>01</span><div><h3>新聞稿與 KOL 開箱</h3><p>規劃日本當地媒體露出與商品開箱，增加消費者認識品牌的機會。</p></div></article><article><span>02</span><div><h3>募資後通路規劃</h3><p>依商品與合作條件，評估電商上架或線下通路的後續安排。</p></div></article><article><span>03</span><div><h3>頁面內容在地化</h3><p>調整日文文案、圖片與影片呈現，讓商品特色更符合當地溝通情境。</p></div></article></div></div>
     </section>
 
-    <section class="funding-cta"><div class="container funding-cta-inner"><div><span class="section-label">NEXT STEP</span><h2>想評估商品是否適合日本募資？</h2><p>提供商品資訊與預計時程，從代理條件及平台方向開始討論。</p></div><a class="btn btn-primary" href="/#contact">洽詢合作 <span class="arrow">→</span></a></div></section>
+    <section class="section jp-cases" id="cases">
+      <div class="container"><div class="jp-heading"><span class="jp-eyebrow">PROJECT EXAMPLES</span><h2>我們的募資案例</h2></div><div class="project-grid">{projects.map((project) => <article class="project-card"><img src={project.image} alt={`${project.name} 募資案例截圖`} width="495" height="194" loading="lazy" /><div class="project-card-body"><span>{project.platform}</span><h3>{project.name}</h3><div class="project-result"><strong>{project.amount}</strong><small>募資金額</small></div><p>支持人數 <b>{project.supporters}</b></p></div></article>)}</div></div>
+    </section>
+
+    <section class="jp-flow section" id="flow">
+      <div class="container"><div class="jp-heading"><span class="jp-eyebrow">PROJECT FLOW</span><h2>從商品評估到出貨，逐步推進</h2></div><ol class="jp-flow-list">{steps.map((step, index) => <li><span>STEP {index + 1}</span><h3>{step}</h3></li>)}</ol></div>
+    </section>
+
+    <section class="jp-faq section">
+      <div class="container"><div class="jp-heading"><span class="jp-eyebrow">FAQ</span><h2>常見問題</h2></div><div class="jp-faq-list">{faqs.map(([question, answer], index) => <details><summary><span>Q{index + 1}</span>{question}</summary><p>{answer}</p></details>)}</div></div>
+    </section>
+
+    <section class="jp-cta"><div class="container jp-cta-inner"><div><span class="jp-eyebrow">START A CONVERSATION</span><h2>想了解商品是否適合日本募資？</h2><p>留下商品資訊與聯絡方式，從市場方向和合作方式開始討論。</p></div><a class="btn jp-button" href="/#contact">洽詢合作 <span class="arrow">→</span></a></div></section>
   </main>
   <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="/" aria-label="NeoChoice 首頁"><img class="brand-symbol" src="/neochoice-logo.webp" alt="" width="48" height="48" loading="lazy" /><span class="footer-brand-name">NeoChoice</span></a><p>© {new Date().getFullYear()} NeoChoice. All rights reserved.</p></div></footer>
   <script>
