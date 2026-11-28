@@ -8,7 +8,7 @@
     "preview": "wrangler pages dev dist/client",
     "astro": "astro",
     "deploy": "wrangler pages deploy dist/client",
-    "worker:dev": "wrangler pages dev dist/client",
+    "worker:dev": "wrangler dev --config wrangler.toml",
     "worker:deploy": "wrangler deploy --config wrangler.toml"
   },
   "dependencies": {
