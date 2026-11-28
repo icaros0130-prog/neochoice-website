@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+const { title = 'NeoChoice｜連結台日市場，創造商業機會', description = 'NeoChoice 專注台灣與日本跨境商務，提供市場拓展、群眾募資企劃與品牌商業合作服務。', canonical = 'https://neochoice.tw/' } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="NeoChoice" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://neochoice.tw/cityscape.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'NeoChoice', url: 'https://neochoice.tw', email: 'service@neochoice.tw', logo: 'https://neochoice.tw/logo-dark.svg', description })} />
+    <slot name="head" />
+  </head>
+  <body><slot /></body>
+</html>

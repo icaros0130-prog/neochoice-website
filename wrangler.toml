@@ -1,0 +1,13 @@
+name = "neochoice-contact-api"
+main = "worker/src/index.ts"
+compatibility_date = "2026-11-28"
+
+[vars]
+ALLOWED_ORIGIN = "https://neochoice.tw"
+NOTIFICATION_TO = "service@neochoice.tw"
+NOTIFICATION_FROM = "NeoChoice 網站 <website@neochoice.tw>"
+
+[[ratelimits]]
+name = "CONTACT_LIMITER"
+namespace_id = "1001"
+simple = { limit = 5, period = 60 }

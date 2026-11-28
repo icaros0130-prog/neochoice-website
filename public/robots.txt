@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neochoice.tw/sitemap-index.xml

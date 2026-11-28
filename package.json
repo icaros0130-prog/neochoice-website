@@ -1,0 +1,26 @@
+{
+  "name": "neochoice-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev dist/client",
+    "astro": "astro",
+    "deploy": "wrangler pages deploy dist/client",
+    "worker:dev": "wrangler pages dev dist/client",
+    "worker:deploy": "wrangler deploy --config wrangler.toml"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/sitemap": "^3.7.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.13",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.0"
+  }
+}

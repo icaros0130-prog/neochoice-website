@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" fill="none">
+  <defs><linearGradient id="sky" x1="450" y1="0" x2="450" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#eaf5ff"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="water" x1="450" y1="385" x2="450" y2="620" gradientUnits="userSpaceOnUse"><stop stop-color="#d7eaff"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient></defs>
+  <rect width="900" height="620" rx="32" fill="url(#sky)"/>
+  <circle cx="692" cy="112" r="45" fill="#fff"/><circle cx="692" cy="112" r="64" stroke="#fff" stroke-opacity=".65" stroke-width="2"/>
+  <path d="m330 320 110-160 111 160H330Z" fill="#fff" stroke="#b7d1e9" stroke-width="3"/><path d="m330 320 110-160 33 160H330Z" fill="#edf6ff"/><path d="M440 160v160" stroke="#a9c5df" stroke-width="2"/><path d="M369 264h143M351 292h179" stroke="#d1e2f2" stroke-width="2"/>
+  <path d="M80 386h740v234H80z" fill="url(#water)"/><path d="M80 386c121-16 230 15 360 0s243-16 380 0" stroke="#8bb9df" stroke-opacity=".7" stroke-width="3"/>
+  <path d="M117 386V263h82v123m8 0V300h60v86m6 0V234h100v152m285 0V280h75v106m9 0V248h99v138" fill="#b7d4ee" stroke="#91b7d8" stroke-width="3"/>
+  <path d="M283 386v-63l20-41 20 41v63m-20-104v-70m-10 70h20" stroke="#3979b7" stroke-width="4" stroke-linecap="round"/><path d="M758 386V190m-29 196 29-196 31 196m-47-111h32m-42 70h53m-62-42h71m-77 84h83" stroke="#db5865" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M753 190h11" stroke="#db5865" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#fff" opacity=".8"><path d="M135 284h13v13h-13zm28 0h13v13h-13zm-28 29h13v13h-13zm28 0h13v13h-13zm88 0h12v12h-12zm0 25h12v12h-12zm26-85h14v12h-14zm25 0h14v12h-14zm-25 25h14v12h-14zm25 0h14v12h-14zm-25 25h14v12h-14zm25 0h14v12h-14zm-25 25h14v12h-14zm25 0h14v12h-14zm54-23h13v12h-13zm27 0h13v12h-13zm-27 26h13v12h-13zm27 0h13v12h-13zM634 302h13v12h-13zm27 0h13v12h-13zm-27 26h13v12h-13zm27 0h13v12h-13zm108-45h12v12h-12zm25 0h12v12h-12zm-25 25h12v12h-12zm25 0h12v12h-12zm-25 25h12v12h-12zm25 0h12v12h-12z"/></g>
+  <path d="M119 452h662M145 490h610M185 532h530M238 571h424" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M225 410h450" stroke="#fff" stroke-width="2" stroke-opacity=".8"/>
+</svg>
