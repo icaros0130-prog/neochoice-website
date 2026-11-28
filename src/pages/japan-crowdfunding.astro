@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = '日本群眾募資企劃｜NeoChoice';
+const description = '從代理條件確認、日文頁面與內容準備，到日本媒體宣傳、KOL 開箱及募資後續規劃，了解 NeoChoice 的日本群眾募資企劃流程。';
+const projects = [
+  { name: 'PasswordPocket 密碼記憶神器', platform: 'Makuake', amount: '¥10,725,030', supporters: '1,799' },
+  { name: 'PasswordPocket 密碼記憶神器', platform: 'CAMPFIRE', amount: '¥3,354,570', supporters: '534' },
+  { name: 'Mifa NASA 系列錶帶', platform: 'Makuake', amount: '¥2,484,840', supporters: '375' },
+  { name: 'Xminus Is Pen', platform: 'Makuake', amount: '¥1,866,000', supporters: '357' },
+  { name: 'O5PRO 奇異褲', platform: 'Makuake', amount: '¥2,301,860', supporters: '229' },
+  { name: 'MAKER IV 微型工具站', platform: 'Makuake', amount: '¥4,690,090', supporters: '626' },
+  { name: 'ToesMerry 百變涼鞋 2.0', platform: 'Makuake', amount: '¥2,744,710', supporters: '383' },
+  { name: 'ROLLS AUTO 瞬間捲收雨傘', platform: 'Makuake', amount: '¥9,830,870', supporters: '1,443' },
+  { name: '都市生存卡 2.0 KableCARD', platform: 'Makuake', amount: '¥8,146,150', supporters: '1,404' },
+];
+---
+<BaseLayout title={title} description={description} canonical="https://www.neochoice.tw/japan-crowdfunding/">
+  <header class="header">
+    <div class="container nav-wrap">
+      <a class="brand" href="/" aria-label="NeoChoice 首頁"><img class="brand-symbol" src="/neochoice-logo.webp" alt="" width="48" height="48" /><span class="brand-wordmark">NeoChoice</span></a>
+      <button class="menu-toggle" type="button" aria-label="開啟導覽選單" aria-expanded="false" aria-controls="primary-nav">☰</button>
+      <nav class="nav-links" id="primary-nav" aria-label="主要導覽">
+        <a href="/#about">關於我們</a><a href="/#services">服務項目</a><a href="#workflow">企劃流程</a><a class="btn btn-primary" href="/#contact">洽詢合作 <span class="arrow">→</span></a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="funding-hero">
+      <div class="container funding-hero-inner">
+        <div class="funding-hero-copy">
+          <span class="section-label">JAPAN CROWDFUNDING</span>
+          <h1>日本群眾募資企劃</h1>
+          <p>從代理條件確認、平台對接與日文內容準備，到日本在地宣傳及募資後續安排，依專案需求規劃進入日本市場的執行流程。</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="/#contact">洽詢募資企劃 <span class="arrow">→</span></a><a class="btn btn-outline" href="/#services">返回服務項目</a></div>
+        </div>
+        <div class="funding-hero-visual" aria-hidden="true">
+          <div class="funding-orbit funding-orbit-one"></div><div class="funding-orbit funding-orbit-two"></div>
+          <div class="funding-visual-card"><span>商品企劃</span><span class="funding-visual-line"></span><span>日本募資</span><span class="funding-visual-line"></span><span>市場推廣</span></div>
+          <span class="funding-visual-dot dot-one"></span><span class="funding-visual-dot dot-two"></span><span class="funding-visual-dot dot-three"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section funding-workflow" id="workflow">
+      <div class="container">
+        <div class="funding-section-heading"><span class="section-label">PROJECT FLOW</span><h2 class="section-title">由準備到上線，逐步推進</h2><p class="section-copy">依您提供的企劃流程整理；每個專案的工作範圍與時程，仍以實際商品條件及雙方合約為準。</p></div>
+        <div class="funding-steps">
+          <article class="funding-step"><span class="funding-step-number">01</span><h3>確認代理條件</h3><ul><li>確認廠商批發報價條件</li><li>提供樣品確認</li><li>雙方合意後簽署代理合約</li></ul></article>
+          <article class="funding-step"><span class="funding-step-number">02</span><h3>平台對接・廣告預熱</h3><ul><li>製作日文頁面並優化內容</li><li>翻譯文案與影片內容</li><li>蒐集潛在客戶名單</li><li>安排 KOL 開箱推廣</li></ul></article>
+          <article class="funding-step"><span class="funding-step-number">03</span><h3>上線宣傳推廣</h3><ul><li>回覆專案諮詢</li><li>管理廣告投放與流量引導</li><li>定期發布專案進度</li><li>規劃日本當地新聞稿</li></ul></article>
+          <article class="funding-step"><span class="funding-step-number">04</span><h3>募資成功後續</h3><ul><li>安排廠商付款與出貨</li><li>處理退換貨事宜</li><li>評估日本 Amazon 上架</li><li>提出線下通路規劃</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="funding-localization">
+      <div class="container funding-localization-grid">
+        <div><span class="section-label">LOCAL CONTENT</span><h2 class="section-title">讓日本消費者理解商品價值</h2><p>依商品特色調整日文頁面、文案與影片內容，並依專案需求規劃日本當地新聞稿及 KOL 開箱推廣。</p></div>
+        <div class="localization-list"><div><span>01</span><strong>日文頁面與內容在地化</strong><p>整理商品資訊，調整文案與影片內容，配合募資平台頁面溝通。</p></div><div><span>02</span><strong>新聞稿與 KOL 開箱</strong><p>安排日本當地新聞稿、KOL 開箱及廣告預熱等宣傳工作。</p></div></div>
+      </div>
+    </section>
+
+    <section class="section funding-platforms">
+      <div class="container">
+        <div class="funding-section-heading"><span class="section-label">JAPAN PLATFORMS</span><h2 class="section-title">日本募資平台</h2><p class="section-copy">以下平台名稱取自您提供的簡報，實際平台選擇與刊登須依個別專案條件及平台審核結果確認。</p></div>
+        <div class="platform-list"><a href="https://www.makuake.com/" target="_blank" rel="noreferrer">Makuake <span>↗</span></a><a href="https://camp-fire.jp/" target="_blank" rel="noreferrer">CAMPFIRE <span>↗</span></a><a href="https://greenfunding.jp/" target="_blank" rel="noreferrer">GREEN FUNDING <span>↗</span></a><a href="https://kibidango.com/" target="_blank" rel="noreferrer">kibidango <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="section funding-cases">
+      <div class="container">
+        <div class="funding-section-heading"><span class="section-label">PROJECT EXAMPLES</span><h2 class="section-title">簡報所列募資案例</h2><p class="section-copy">以下金額與支持人數依您提供的簡報整理，呈現個別專案的歷史結果，不代表未來募資成效保證。</p></div>
+        <div class="project-grid">{projects.map((project) => <article class="project-card"><span>{project.platform}</span><h3>{project.name}</h3><div class="project-result"><strong>{project.amount}</strong><small>募資金額</small></div><p>支持人數 <b>{project.supporters}</b></p></article>)}</div>
+      </div>
+    </section>
+
+    <section class="funding-cta"><div class="container funding-cta-inner"><div><span class="section-label">NEXT STEP</span><h2>想評估商品是否適合日本募資？</h2><p>提供商品資訊與預計時程，從代理條件及平台方向開始討論。</p></div><a class="btn btn-primary" href="/#contact">洽詢合作 <span class="arrow">→</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="/" aria-label="NeoChoice 首頁"><img class="brand-symbol" src="/neochoice-logo.webp" alt="" width="48" height="48" loading="lazy" /><span class="footer-brand-name">NeoChoice</span></a><p>© {new Date().getFullYear()} NeoChoice. All rights reserved.</p></div></footer>
+  <script>
+    const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+    const nav = document.querySelector<HTMLElement>('#primary-nav');
+    toggle?.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
+      nav?.classList.toggle('open', open);
+    });
+    nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      nav.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); toggle?.setAttribute('aria-label', '開啟導覽選單');
+    }));
+  </script>
+</BaseLayout>
+
