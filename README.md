@@ -32,7 +32,7 @@ Pages Function 和 standalone Worker 共用 `worker/src/index.ts`。Pages 專案
 2. 建立 Resend API Key，使用 Cloudflare Pages 專案的環境變數／secret 設定 `RESEND_API_KEY`。不要放在 `.env`、前端變數或 repository。
 3. 檢查 Pages 專案的 `ALLOWED_ORIGIN=https://neochoice.tw`、通知地址與 Rate Limiting binding；`wrangler.toml` 中的設定可供獨立 Worker 部署使用。
 4. Cloudflare Pages 專案連接 GitHub，建置命令設為 `npm run build`、輸出目錄 `dist/client`，並加入 Rate Limiting binding `CONTACT_LIMITER`（每分鐘每 IP 5 次）。Pages Function 的 secret 與 binding 必須在 Pages 專案中設定。
-5. Pages Function 與首頁同源，預設使用 `/api/contact`，不需建立 `api.neochoice.tw` 或修改該子網域 DNS。若選擇獨立 Worker 架構，才需要檢查並新增 API 網域記錄，並設定 `PUBLIC_FORM_ENDPOINT`。
+5. Pages Function 與首頁同源，預設使用 `/api/contact`，不需建立 API 子網域。正式網站主機為 `www.neochoice.tw`；首頁不使用獨立 Worker 網域。
 
 Worker 對表單必填欄位、Email、需求選項、同意欄位及字數做伺服器端驗證；檢查 Origin、限制 JSON 大小、honeypot，並用 Cloudflare Workers Rate Limiting 每個 IP 每分鐘最多 5 次。瀏覽器端不可見郵件 API Key。郵件寄送以使用者提交的 Email 作為 Reply-To，不將使用者內容作為寄件標頭。
 
@@ -47,9 +47,10 @@ npm run worker:dev
 ## 部署與網域
 
 - 建立 Cloudflare Pages 專案並連接 GitHub repository，設定 `npm run build` 建置。
-- 確認 Pages 預覽網址後，再在 Cloudflare 加入 `neochoice.tw` 自訂網域。只新增 Cloudflare 指示的網站記錄；不修改郵件記錄。
-- API 預設使用 Cloudflare Pages 的同源 `/api/contact` Function，無須新增 API 主機 DNS。
-- DNS 查詢、帳號授權、Resend 網域驗證及正式寄信目前尚未完成。
+- 確認 Pages 專案產生的 `*.pages.dev` 網址後，在 Pages Custom domains 加入 `www.neochoice.tw`，再於 GoDaddy 將現有 `www` CNAME 從 `@` 改為該 `*.pages.dev` 主機名。Cloudflare 文件要求先在 Pages 綁定自訂網域，再建立 DNS CNAME。
+- 若要讓根網域 `neochoice.tw` 也導向網站，可在 GoDaddy 將根網域設定為 301 轉址至 `https://www.neochoice.tw`。GoDaddy 會自動更新並鎖定 `@` 的 A 記錄；需先列出差異並取得確認。
+- 保留 GoDaddy 名稱伺服器與所有郵件 DNS 記錄。根網域轉址及 `www` CNAME 變更尚未執行。
+- Cloudflare 帳號授權、Resend API Key、Pages secret／Rate Limiting 設定、DNS 變更及正式寄信目前尚未完成。
 
 ## SEO 與素材
 
@@ -58,3 +59,4 @@ npm run worker:dev
 ## 安全
 
 不要提交 API Key、`.env`、`.dev.vars` 或其他秘密。部署前在 Cloudflare 設定所需 Worker secrets。Rate limit binding 必須在帳戶部署中可用；請以實際 Worker 部署結果確認。
+
