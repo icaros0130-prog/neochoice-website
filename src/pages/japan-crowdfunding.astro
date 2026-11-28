@@ -43,7 +43,7 @@ const projects = [
 
     <section class="section funding-workflow" id="workflow">
       <div class="container">
-        <div class="funding-section-heading"><span class="section-label">PROJECT FLOW</span><h2 class="section-title">由準備到上線，逐步推進</h2><p class="section-copy">依您提供的企劃流程整理；每個專案的工作範圍與時程，仍以實際商品條件及雙方合約為準。</p></div>
+        <div class="funding-section-heading"><span class="section-label">PROJECT FLOW</span><h2 class="section-title">由準備到上線，逐步推進</h2><p class="section-copy">每個專案的工作範圍與時程，仍以實際商品條件及雙方合約為準。</p></div>
         <div class="funding-steps">
           <article class="funding-step"><span class="funding-step-number">01</span><h3>確認代理條件</h3><ul><li>確認廠商批發報價條件</li><li>提供樣品確認</li><li>雙方合意後簽署代理合約</li></ul></article>
           <article class="funding-step"><span class="funding-step-number">02</span><h3>平台對接・廣告預熱</h3><ul><li>製作日文頁面並優化內容</li><li>翻譯文案與影片內容</li><li>蒐集潛在客戶名單</li><li>安排 KOL 開箱推廣</li></ul></article>
@@ -62,7 +62,7 @@ const projects = [
 
     <section class="section funding-cases">
       <div class="container">
-        <div class="funding-section-heading"><span class="section-label">PROJECT EXAMPLES</span><h2 class="section-title">我們的募資案例</h2><p class="section-copy">以下金額與支持人數依您提供的簡報整理，呈現個別專案的歷史結果，不代表未來募資成效保證。</p></div>
+        <div class="funding-section-heading"><span class="section-label">PROJECT EXAMPLES</span><h2 class="section-title">我們的募資案例</h2></div>
         <div class="project-grid">{projects.map((project) => <article class="project-card"><img src={project.image} alt={`${project.name} 募資案例截圖`} width="495" height="194" loading="lazy" /><div class="project-card-body"><span>{project.platform}</span><h3>{project.name}</h3><div class="project-result"><strong>{project.amount}</strong><small>募資金額</small></div><p>支持人數 <b>{project.supporters}</b></p></div></article>)}</div>
       </div>
     </section>
@@ -84,3 +84,4 @@ const projects = [
     }));
   </script>
 </BaseLayout>
+
