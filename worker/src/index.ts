@@ -84,6 +84,23 @@ export default {
       console.error('Resend request failed with status', sent.status);
       return reply(502, '目前無法送出表單通知，請稍後再試或直接寄信聯絡我們。', allowedOrigin);
     }
+    try {
+      const confirmation = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: env.NOTIFICATION_FROM,
+          to: [data.email.trim()],
+          reply_to: env.NOTIFICATION_TO,
+          subject: '已收到您的 NeoChoice 合作詢問',
+          html: `<p>${safe.name} 您好：</p><p>我們已收到您的詢問，預計於 2–3 個工作天內回覆您。</p><p>NeoChoice 巧藝思有限公司</p>`,
+          text: `${data.name.trim()} 您好：\\n\\n我們已收到您的詢問，預計於 2–3 個工作天內回覆您。\\n\\nNeoChoice 巧藝思有限公司`,
+        }),
+      });
+      if (!confirmation.ok) console.error('Resend confirmation email failed with status', confirmation.status);
+    } catch {
+      console.error('Resend confirmation email request failed');
+    }
     return reply(200, '已收到您的合作諮詢。', allowedOrigin);
   },
 } satisfies ExportedHandler<Env>;
