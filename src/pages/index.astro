@@ -40,10 +40,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
             <div class="field"><label for="company">公司名稱</label><input id="company" name="company" autocomplete="organization" maxlength="150" placeholder="請輸入公司名稱" /></div>
             <div class="field"><label for="email">Email <span class="required">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com" /></div>
             <div class="field"><label for="region">國家／地區 <span class="required">*</span></label><input id="region" name="region" autocomplete="country-name" required maxlength="100" placeholder="例如：台灣、日本" /></div>
-            <fieldset class="field field-full" style="border:0;padding:0;margin:0"><legend class="legend">合作需求 <span class="required">*</span></legend><div class="choices" style="margin-top:11px">
-              <label class="choice"><input type="checkbox" name="needs" value="日本商品引進台灣" />日本商品引進台灣</label><label class="choice"><input type="checkbox" name="needs" value="台灣商品進軍日本" />台灣商品進軍日本</label><label class="choice"><input type="checkbox" name="needs" value="Makuake／ZecZec 募資" />Makuake／ZecZec 募資</label><label class="choice"><input type="checkbox" name="needs" value="品牌商業合作" />品牌商業合作</label><label class="choice"><input type="checkbox" name="needs" value="其他" />其他</label>
-            </div></fieldset>
-            <div class="field field-full"><label for="details">合作內容說明 <span class="required">*</span></label><textarea id="details" name="details" required minlength="10" maxlength="5000" placeholder="請簡單描述您的品牌、商品或合作想法（至少 10 字）"></textarea></div>
+            <div class="field field-full"><label for="details">詢問內容</label><textarea id="details" name="details" maxlength="5000" placeholder="請輸入想詢問的內容（選填）"></textarea></div>
             <div class="field field-full"><label class="choice consent"><input type="checkbox" name="consent" value="yes" required />我同意 NeoChoice 為回覆本次合作洽詢，蒐集並使用我在表單中提供的聯絡資料。</label></div>
             <div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
           </div>
@@ -72,7 +69,6 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
       event.preventDefault(); if (!form || !message) return;
       message.className = 'form-message'; message.textContent = '';
       const data = new FormData(form);
-      const needs = data.getAll('needs').map(String);
       const name = String(data.get('name') || '').trim();
       const company = String(data.get('company') || '').trim();
       const email = String(data.get('email') || '').trim();
@@ -80,14 +76,14 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
       const details = String(data.get('details') || '').trim();
       const consent = data.get('consent') === 'yes';
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!name || !region || !emailPattern.test(email) || needs.length === 0 || details.length < 10 || !consent) {
-        message.classList.add('error'); message.textContent = '請確認必填欄位、Email 格式、合作需求與隱私權同意。合作內容至少需 10 個字。'; return;
+      if (!name || !region || !emailPattern.test(email) || details.length > 5000 || !consent) {
+        message.classList.add('error'); message.textContent = '請確認姓名、Email 格式、國家／地區與隱私權同意。'; return;
       }
       const endpoint = form.dataset.endpoint || '/api/contact';
       const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
       if (submit) { submit.disabled = true; submit.textContent = '送出中…'; }
       try {
-        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, company, email, region, needs, details, consent, website: String(data.get('website') || '') }) });
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, company, email, region, details, consent, website: String(data.get('website') || '') }) });
         const result = await response.json();
         if (!response.ok) throw new Error(result.message || '表單送出失敗，請稍後再試。');
         message.classList.add('success'); message.textContent = '已收到您的合作諮詢，謝謝！我們將透過 Email 與您聯繫。'; form.reset();
