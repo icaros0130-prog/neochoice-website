@@ -3,15 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const title = '日本群眾募資企劃｜NeoChoice';
 const description = '從代理條件確認、日文頁面與內容準備，到日本媒體宣傳、KOL 開箱及募資後續規劃，了解 NeoChoice 的日本群眾募資企劃流程。';
 const projects = [
-  { name: 'PasswordPocket 密碼記憶神器', platform: 'Makuake', amount: '¥10,725,030', supporters: '1,799' },
-  { name: 'PasswordPocket 密碼記憶神器', platform: 'CAMPFIRE', amount: '¥3,354,570', supporters: '534' },
-  { name: 'Mifa NASA 系列錶帶', platform: 'Makuake', amount: '¥2,484,840', supporters: '375' },
-  { name: 'Xminus Is Pen', platform: 'Makuake', amount: '¥1,866,000', supporters: '357' },
-  { name: 'O5PRO 奇異褲', platform: 'Makuake', amount: '¥2,301,860', supporters: '229' },
-  { name: 'MAKER IV 微型工具站', platform: 'Makuake', amount: '¥4,690,090', supporters: '626' },
-  { name: 'ToesMerry 百變涼鞋 2.0', platform: 'Makuake', amount: '¥2,744,710', supporters: '383' },
-  { name: 'ROLLS AUTO 瞬間捲收雨傘', platform: 'Makuake', amount: '¥9,830,870', supporters: '1,443' },
-  { name: '都市生存卡 2.0 KableCARD', platform: 'Makuake', amount: '¥8,146,150', supporters: '1,404' },
+  { name: 'PasswordPocket 密碼記憶神器', platform: 'Makuake', amount: '¥10,725,030', supporters: '1,799', image: '/cases/passwordpocket-makuake.webp' },
+  { name: 'PasswordPocket 密碼記憶神器', platform: 'CAMPFIRE', amount: '¥3,354,570', supporters: '534', image: '/cases/passwordpocket-campfire.webp' },
+  { name: 'Mifa NASA 系列錶帶', platform: 'Makuake', amount: '¥2,484,840', supporters: '375', image: '/cases/mifa-nasa-band.webp' },
+  { name: 'Xminus Is Pen', platform: 'Makuake', amount: '¥1,866,000', supporters: '357', image: '/cases/xminus-is-pen.webp' },
+  { name: 'O5PRO 奇異褲', platform: 'Makuake', amount: '¥2,301,860', supporters: '229', image: '/cases/o5pro-trousers.webp' },
+  { name: 'MAKER IV 微型工具站', platform: 'Makuake', amount: '¥4,690,090', supporters: '626', image: '/cases/maker-iv.webp' },
+  { name: 'ToesMerry 百變涼鞋 2.0', platform: 'Makuake', amount: '¥2,744,710', supporters: '383', image: '/cases/toesmerry-sandals.webp' },
+  { name: 'ROLLS AUTO 瞬間捲收雨傘', platform: 'Makuake', amount: '¥9,830,870', supporters: '1,443', image: '/cases/rolls-auto-umbrella.webp' },
+  { name: '都市生存卡 2.0 KableCARD', platform: 'Makuake', amount: '¥8,146,150', supporters: '1,404', image: '/cases/kablecard-2.webp' },
 ];
 ---
 <BaseLayout title={title} description={description} canonical="https://www.neochoice.tw/japan-crowdfunding/">
@@ -60,17 +60,10 @@ const projects = [
       </div>
     </section>
 
-    <section class="section funding-platforms">
-      <div class="container">
-        <div class="funding-section-heading"><span class="section-label">JAPAN PLATFORMS</span><h2 class="section-title">日本募資平台</h2><p class="section-copy">以下平台名稱取自您提供的簡報，實際平台選擇與刊登須依個別專案條件及平台審核結果確認。</p></div>
-        <div class="platform-list"><a href="https://www.makuake.com/" target="_blank" rel="noreferrer">Makuake <span>↗</span></a><a href="https://camp-fire.jp/" target="_blank" rel="noreferrer">CAMPFIRE <span>↗</span></a><a href="https://greenfunding.jp/" target="_blank" rel="noreferrer">GREEN FUNDING <span>↗</span></a><a href="https://kibidango.com/" target="_blank" rel="noreferrer">kibidango <span>↗</span></a></div>
-      </div>
-    </section>
-
     <section class="section funding-cases">
       <div class="container">
-        <div class="funding-section-heading"><span class="section-label">PROJECT EXAMPLES</span><h2 class="section-title">簡報所列募資案例</h2><p class="section-copy">以下金額與支持人數依您提供的簡報整理，呈現個別專案的歷史結果，不代表未來募資成效保證。</p></div>
-        <div class="project-grid">{projects.map((project) => <article class="project-card"><span>{project.platform}</span><h3>{project.name}</h3><div class="project-result"><strong>{project.amount}</strong><small>募資金額</small></div><p>支持人數 <b>{project.supporters}</b></p></article>)}</div>
+        <div class="funding-section-heading"><span class="section-label">PROJECT EXAMPLES</span><h2 class="section-title">我們的募資案例</h2><p class="section-copy">以下金額與支持人數依您提供的簡報整理，呈現個別專案的歷史結果，不代表未來募資成效保證。</p></div>
+        <div class="project-grid">{projects.map((project) => <article class="project-card"><img src={project.image} alt={`${project.name} 募資案例截圖`} width="495" height="194" loading="lazy" /><div class="project-card-body"><span>{project.platform}</span><h3>{project.name}</h3><div class="project-result"><strong>{project.amount}</strong><small>募資金額</small></div><p>支持人數 <b>{project.supporters}</b></p></div></article>)}</div>
       </div>
     </section>
 
@@ -91,4 +84,3 @@ const projects = [
     }));
   </script>
 </BaseLayout>
-
