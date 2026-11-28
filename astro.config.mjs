@@ -4,10 +4,11 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://neochoice.tw',
+  site: 'https://www.neochoice.tw',
   output: 'static',
   adapter: cloudflare({ imageService: 'compile' }),
   session: false,
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
+
