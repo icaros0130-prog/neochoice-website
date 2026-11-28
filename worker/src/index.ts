@@ -10,7 +10,7 @@ interface ContactPayload {
   name: string;
   company?: string;
   email: string;
-  region: string;
+  phone?: string;
   details?: string;
   consent: boolean;
   website?: string;
@@ -56,7 +56,8 @@ export default {
     if (typeof data.website === 'string' && data.website.trim()) return reply(200, '已收到。', allowedOrigin);
     const emailValid = isText(data.email, 254) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim());
     const detailsValid = data.details === undefined || isText(data.details, 5000, 0);
-    if (!isText(data.name, 100) || !emailValid || !isText(data.region, 100) || !detailsValid || data.consent !== true || (data.company !== undefined && !isText(data.company, 150))) {
+    const phoneValid = data.phone === undefined || (typeof data.phone === 'string' && data.phone.trim().length <= 50);
+    if (!isText(data.name, 100) || !emailValid || !phoneValid || !detailsValid || data.consent !== true || (data.company !== undefined && data.company.trim() !== '' && !isText(data.company, 150))) {
       return reply(400, '請確認必填欄位與內容格式。', allowedOrigin);
     }
     if (!env.RESEND_API_KEY) return reply(503, '表單郵件服務尚未完成設定，請直接寄信聯絡我們。', allowedOrigin);
@@ -65,7 +66,7 @@ export default {
     const details = escapeHtml((data.details || '').trim()).replace(/\n/g, '<br>');
     const safe = {
       name: escapeHtml(data.name.trim()), company: escapeHtml((data.company || '未提供').trim()),
-      email: escapeHtml(data.email.trim()), region: escapeHtml(data.region.trim()), details: details || '未填寫',
+      email: escapeHtml(data.email.trim()), phone: escapeHtml((data.phone || '').trim() || '未提供'), details: details || '未填寫',
     };
     const sent = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -75,8 +76,8 @@ export default {
         to: [env.NOTIFICATION_TO],
         reply_to: data.email.trim(),
         subject: `NeoChoice 合作諮詢｜${data.name.trim().slice(0, 70)}`,
-        html: `<h2>收到新的合作諮詢</h2><p><strong>姓名：</strong>${safe.name}</p><p><strong>公司：</strong>${safe.company}</p><p><strong>Email：</strong>${safe.email}</p><p><strong>國家／地區：</strong>${safe.region}</p><p><strong>詢問內容：</strong><br>${safe.details}</p>`,
-        text: `姓名：${data.name.trim()}\n公司：${(data.company || '未提供').trim()}\nEmail：${data.email.trim()}\n國家／地區：${data.region.trim()}\n詢問內容：\n${(data.details || '未填寫').trim()}`,
+        html: `<h2>收到新的合作諮詢</h2><p><strong>姓名：</strong>${safe.name}</p><p><strong>公司：</strong>${safe.company}</p><p><strong>Email：</strong>${safe.email}</p><p><strong>電話：</strong>${safe.phone}</p><p><strong>詢問內容：</strong><br>${safe.details}</p>`,
+        text: `姓名：${data.name.trim()}\n公司：${(data.company || '未提供').trim()}\nEmail：${data.email.trim()}\n電話：${(data.phone || '未提供').trim()}\n詢問內容：\n${(data.details || '未填寫').trim()}`,
       }),
     });
     if (!sent.ok) {
