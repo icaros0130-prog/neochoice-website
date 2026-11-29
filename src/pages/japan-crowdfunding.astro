@@ -47,7 +47,7 @@ const faqs = [
     <section class="jp-hero">
       <div class="container jp-hero-grid">
         <div class="jp-hero-copy"><span class="jp-eyebrow">JAPAN CROWDFUNDING</span><h1>跨越國界，<br />將台灣創意推向日本舞台</h1><p>從日本募資企劃到在地宣傳，協助台灣品牌整理商品特色、準備日文內容，讓產品與日本消費者見面。</p><div class="jp-hero-actions"><a class="btn jp-button" href="/#contact">洽詢日本募資 <span class="arrow">→</span></a><a class="jp-text-link" href="#cases">瀏覽募資案例 ↓</a></div><div class="jp-stats"><div><strong>20<span>+</span></strong><small>台灣商品募資代理</small></div><div><strong>¥6,000<span>萬+</span></strong><small>累計募資金額</small></div><div><strong>3</strong><small>日本募資平台選擇</small></div></div></div>
-        <div class="jp-hero-art"><img class="jp-hero-main-image" src="/cases/passwordpocket-makuake.webp" alt="PasswordPocket 日本募資專案頁面截圖" width="495" height="194" fetchpriority="high" /><img class="jp-hero-small-image" src="/cases/rolls-auto-umbrella.webp" alt="日本募資商品案例截圖" width="495" height="194" loading="lazy" /><span class="jp-hero-sticker">從募資<br />走向市場</span><span class="jp-hero-platform">Makuake ・ CAMPFIRE ・ GREEN FUNDING</span></div>
+        <div class="jp-hero-art"><img class="jp-hero-art-image" src="/japan-marketplaces.webp" alt="Makuake、Amazon 與 Yahoo! Shopping 日本市場平台插畫" width="600" height="480" fetchpriority="high" /><span class="jp-hero-sticker">從募資<br />走向市場</span><span class="jp-hero-platform">Makuake ・ CAMPFIRE ・ GREEN FUNDING</span></div>
       </div>
     </section>
 
@@ -56,7 +56,7 @@ const faqs = [
     </section>
 
     <section class="jp-platform-section section">
-      <div class="container"><div class="jp-heading"><span class="jp-eyebrow">PLATFORM OPTIONS</span><h2>依商品特色，評估募資平台</h2><p>依產品定位、受眾與專案條件，討論合適的平台方向。</p></div><div class="jp-platform-grid">{platforms.map((platform, index) => <article class="jp-platform-card"><div class="jp-platform-top"><span class="jp-platform-index">0{index + 1}</span><span class="jp-platform-arrow" aria-hidden="true">↗</span></div><h3>{platform.name}</h3><p>{platform.note}</p></article>)}</div></div>
+      <div class="container"><div class="jp-heading"><span class="jp-eyebrow">PLATFORM OPTIONS</span><h2>依商品特色，評估募資平台</h2><p>依產品定位、受眾與專案條件，討論合適的平台方向。</p></div><div class="jp-platform-grid">{platforms.map((platform, index) => <article class="jp-platform-card"><div class="jp-platform-top"><span class="jp-platform-index">0{index + 1}</span><span class="jp-platform-arrow" aria-hidden="true">↗</span></div><div class={`jp-platform-photo jp-platform-photo-${index + 1}`} role="img" aria-label={`${platform.name} 平台頁面照片`}></div><h3 class="sr-only">{platform.name}</h3><p>{platform.note}</p></article>)}</div></div>
     </section>
 
     <section class="jp-results">
